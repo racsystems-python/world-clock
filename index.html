@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Clock</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d0d0d" />
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="World Clock" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-icon">&#9201;</div>
+    <h1>World Clock</h1>
+    <p class="subtitle">Hora en tiempo real</p>
+  </header>
+
+  <main class="grid">
+
+    <div class="card" id="card-barcelona">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="city-info">
+          <span class="flag">&#127466;&#127480;</span>
+          <div>
+            <div class="city-name">Barcelona</div>
+            <div class="country-name">Espa&ntilde;a</div>
+          </div>
+        </div>
+        <div class="time" id="time-barcelona">--:--:--</div>
+        <div class="meta">
+          <span class="date" id="date-barcelona">---</span>
+          <span class="day-badge" id="badge-barcelona"></span>
+        </div>
+        <div class="offset" id="offset-barcelona">UTC</div>
+      </div>
+    </div>
+
+    <div class="card" id="card-bogota">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="city-info">
+          <span class="flag">&#127464;&#127476;</span>
+          <div>
+            <div class="city-name">Bogot&aacute;</div>
+            <div class="country-name">Colombia</div>
+          </div>
+        </div>
+        <div class="time" id="time-bogota">--:--:--</div>
+        <div class="meta">
+          <span class="date" id="date-bogota">---</span>
+          <span class="day-badge" id="badge-bogota"></span>
+        </div>
+        <div class="offset" id="offset-bogota">UTC</div>
+      </div>
+    </div>
+
+    <div class="card" id="card-perth">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="city-info">
+          <span class="flag">&#127462;&#127482;</span>
+          <div>
+            <div class="city-name">Perth</div>
+            <div class="country-name">Australia</div>
+          </div>
+        </div>
+        <div class="time" id="time-perth">--:--:--</div>
+        <div class="meta">
+          <span class="date" id="date-perth">---</span>
+          <span class="day-badge" id="badge-perth"></span>
+        </div>
+        <div class="offset" id="offset-perth">UTC</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-label">Tu hora local &mdash;</span>
+    <span id="local-time">--:--:--</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

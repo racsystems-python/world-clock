@@ -1,0 +1,253 @@
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0d0d0d;
+  --surface:     #141414;
+  --surface-2:   #1c1c1c;
+  --border:      #242424;
+  --text:        #f0f0f0;
+  --text-muted:  #666;
+  --text-dim:    #999;
+
+  --accent-bcn:  #4f8ef7;   /* Barcelona — azul */
+  --accent-bog:  #f7c948;   /* Bogotá    — dorado */
+  --accent-per:  #4ecb71;   /* Perth     — verde */
+
+  --radius:      16px;
+  --font-ui:     'Inter', system-ui, -apple-system, sans-serif;
+  --font-clock:  'SF Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.25rem 1.5rem;
+  gap: 2.5rem;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.header-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  opacity: 0.85;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── Grid ─────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* ─── Card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Accent bar top */
+.card-accent {
+  height: 3px;
+  width: 100%;
+}
+
+#card-barcelona .card-accent { background: var(--accent-bcn); }
+#card-bogota    .card-accent { background: var(--accent-bog); }
+#card-perth     .card-accent { background: var(--accent-per); }
+
+.card-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ─── City info ────────────────────────────────────────────── */
+.city-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flag {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.city-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.country-name {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.1rem;
+}
+
+/* ─── Clock ────────────────────────────────────────────────── */
+.time {
+  font-family: var(--font-clock);
+  font-size: 3.25rem;
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+  margin: 0.5rem 0 0.25rem;
+}
+
+#card-barcelona .time { color: var(--accent-bcn); }
+#card-bogota    .time { color: var(--accent-bog); }
+#card-perth     .time { color: var(--accent-per); }
+
+/* ─── Meta (date + badge) ──────────────────────────────────── */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: capitalize;
+}
+
+.day-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  display: none;
+}
+
+.day-badge.tomorrow {
+  display: inline-block;
+  background: rgba(79, 142, 247, 0.15);
+  color: var(--accent-bcn);
+  border: 1px solid rgba(79, 142, 247, 0.3);
+}
+
+.day-badge.yesterday {
+  display: inline-block;
+  background: rgba(247, 201, 72, 0.12);
+  color: var(--accent-bog);
+  border: 1px solid rgba(247, 201, 72, 0.25);
+}
+
+/* ─── UTC Offset ───────────────────────────────────────────── */
+.offset {
+  font-family: var(--font-clock);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+
+/* ─── Footer ───────────────────────────────────────────────── */
+footer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.footer-label {
+  opacity: 0.6;
+}
+
+#local-time {
+  font-family: var(--font-clock);
+  color: var(--text-dim);
+}
+
+/* ─── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem 1rem 1.25rem;
+    gap: 2rem;
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+  }
+
+  .time {
+    font-size: 2.75rem;
+  }
+
+  .card-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+}
+
+/* ─── Scrollbar (Webkit) ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
